@@ -11,7 +11,6 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
-// Rute Autentikasi Terpadu
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'authenticate']);
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
@@ -28,8 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Rute seluruh modul tim
     Route::resource('topik', TopikController::class);
     Route::resource('dosen', DosenController::class);
     Route::resource('mahasiswa', MahasiswaController::class);
+});
+
+Route::get('/api/mahasiswa-public', function () {
+    return response()->json(\App\Models\Mahasiswa::all());
 });
