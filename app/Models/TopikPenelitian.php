@@ -17,6 +17,10 @@ class TopikPenelitian extends Model
         'topik', 
         'rumpun_ilmu', 
         'kata_kunci', 
-        'deskripsi'
+        'deskripsi',
+        'dosen_id'
     ];
+    public function dosen() {
+        return $this->belongsTo(Dosen::class, 'dosen_id');;
+    }
 }
