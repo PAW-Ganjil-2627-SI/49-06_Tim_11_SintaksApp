@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Dosen;
 use Illuminate\Http\Request;
+use App\Models\TopikPenelitian;
 
 class DosenController extends Controller
 {

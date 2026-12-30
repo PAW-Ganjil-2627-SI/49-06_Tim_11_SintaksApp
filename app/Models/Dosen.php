@@ -9,4 +9,8 @@ class Dosen extends Model
     protected $table = 'dosen';
     protected $fillable = ['nama', 'nidn', 'jabatan', 'kepakaran', 'deskripsi'];
 
+ public function topikPenelitian()
+    {
+        return $this->belongsTo(TopikPenelitian::class, 'topik_penelitian_id');
+    }
 }
