@@ -10,4 +10,8 @@ class Dosen extends Model
     protected $fillable = ['nama', 'nidn', 'jabatan', 'kepakaran', 'deskripsi'];
 
     public $timestamps = false;
+
+    public function mahasiswas() {
+        return $this->hasMany(Mahasiswa::class, 'dosen_id');
+    }
 }

@@ -17,5 +17,10 @@ class Mahasiswa extends Model
         'angkatan',
         'sks',
         'status',
+        'dosen_id'
     ];
+
+    public function edit() {
+        return $this->belongsTo(Dosen::class, 'dosen_id');
+    }
 }

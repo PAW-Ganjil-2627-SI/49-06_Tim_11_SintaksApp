@@ -35,7 +35,8 @@ class MahasiswaController extends Controller
 
     public function edit(Mahasiswa $mahasiswa)
     {
-        return view('mahasiswa.edit', compact('mahasiswa'));
+        $dosens= Dosen::orderBy('nama')->get();
+        return view('mahasiswa.edit', compact('dosens'));
     }
 
     public function update(Request $request, Mahasiswa $mahasiswa)
